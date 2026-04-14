@@ -100,7 +100,7 @@ Express.js	API Server
 MongoDB	Database
 Mongoose	ODM
 AngularJS	Frontend Framework
-CORS	Cross-Origin Requests
+CORS	Cross-Origin Requests 
 
 
 ⚠️ Important Notes
