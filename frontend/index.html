@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html ng-app="marnApp">
+<head>
+  <title>MARN Stack Demo</title>
+
+  <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+  <script src="app.js"></script>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+body {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: radial-gradient(circle at top left, #1f3b4d, #0f2027);
+  overflow: hidden;
+}
+
+/* Background soft circles */
+body::before,
+body::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+body::before {
+  width: 300px;
+  height: 300px;
+  top: 50px;
+  left: 50px;
+}
+
+body::after {
+  width: 250px;
+  height: 250px;
+  bottom: 50px;
+  right: 50px;
+}
+
+/* Main Card */
+.container {
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(18px);
+  border-radius: 20px;
+  padding: 40px;
+  width: 420px;
+  text-align: center;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  animation: fadeIn 1s ease;
+}
+
+/* Title */
+h1 {
+  color: #e6f1f5;
+  margin-bottom: 20px;
+  font-weight: 600;
+  letter-spacing: 1px;
+}
+
+/* Button (Glow style like image badge) */
+button {
+  background: linear-gradient(90deg, #00c6ff, #00ffcc);
+  border: none;
+  padding: 12px 25px;
+  border-radius: 25px;
+  color: #002b36;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
+  box-shadow: 0 0 15px rgba(0, 255, 200, 0.5);
+}
+
+button:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 25px rgba(0, 255, 200, 0.8);
+}
+
+/* Message Text */
+p {
+  margin-top: 20px;
+  font-size: 16px;
+  color: #cfe9f1;
+}
+
+/* Glow message */
+.message-active {
+  color: #00ffcc;
+  text-shadow: 0 0 10px rgba(0, 255, 200, 0.7);
+}
+
+/* Small badge style (like "Server Running") */
+.status-badge {
+  display: inline-block;
+  margin-top: 15px;
+  padding: 8px 18px;
+  border-radius: 20px;
+  background: linear-gradient(90deg, #00c6ff, #00ffcc);
+  color: #003b44;
+  font-size: 13px;
+  font-weight: 600;
+  box-shadow: 0 0 12px rgba(0,255,200,0.6);
+}
+
+/* Chips (Tech tags) */
+.tags {
+  margin-top: 20px;
+}
+
+.tag {
+  display: inline-block;
+  background: #ff8c5a;
+  color: #fff;
+  padding: 6px 12px;
+  border-radius: 15px;
+  font-size: 12px;
+  margin: 5px;
+}
+
+/* Fade animation */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+  </style>
+</head>
+
+<body ng-controller="MainController">
+
+  <div class="container">
+    <h1>MEAN Stack Demo</h1>
+
+    <button ng-click="getMessage()">Get Message</button>
+
+    <p ng-class="{'message-active': message}">
+      {{message}}
+    </p>
+  </div>
+
+</body>
+</html>
